@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="theme-color" content="#315b5b">
+<title>Reserva Cuenta Casa | Grupo Martinón</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body>
+<header class="masthead">
+  <div class="header-inner"><img src="logo.png" alt="Grupo Martinón" class="logo"><div class="brand-divider"></div><div class="brand"><strong>GRUPO MARTINÓN</strong><span>Solicitud de reserva</span></div></div>
+</header>
+<main>
+  <div class="intro">
+    <div><h1>Reserva Cuenta Casa</h1><p>Completa los datos de la solicitud y genera el formulario en PDF.</p></div>
+    <button class="secondary share-link" id="shareLink" type="button">Compartir formulario</button>
+  </div>
+  <form id="reservation" autocomplete="off">
+    <section class="section">
+      <div class="section-title"><h2>Datos de la reserva</h2><span>Información general</span></div>
+      <div class="fields">
+        <label>Fecha de solicitud <span class="required">*</span><input type="date" name="requestDate" required></label>
+        <label>Hotel <span class="required">*</span><input name="hotel" placeholder="Selecciona o escribe el hotel" list="hotels" maxlength="100" autocomplete="off" required></label>
+        <label class="whole">Nombre del huésped <span class="required">*</span><input name="guest" placeholder="Nombre y apellido" maxlength="100" autocomplete="off" required></label>
+        <label>Fecha de entrada <span class="required">*</span><input type="date" name="arrival" required></label>
+        <label>Fecha de salida <span class="required">*</span><input type="date" name="departure" required></label>
+      </div>
+      <datalist id="hotels">
+        <option>Dreams Royal Beach Punta Cana</option><option>Secrets Royal Beach Punta Cana</option><option>Royal Beach Hotel by JdV</option><option>Dreams Onyx Resort &amp; Spa</option><option>Breathless Punta Cana Resort &amp; Spa</option><option>Dreams Flora Resort &amp; Spa</option><option>Hyatt Centric Santo Domingo</option><option>Secrets Baby Beach Aruba</option><option>Dreams Jade Resort &amp; Spa</option><option>Hilton Garden Inn Punta Cana</option>
+      </datalist>
+      <div id="stay" class="stay" hidden></div>
+    </section>
+    <section class="section">
+      <div class="section-title"><h2>Habitaciones y huéspedes</h2></div>
+      <div class="fields">
+        <label>Cantidad de habitaciones <span class="required">*</span><input type="number" name="rooms" min="1" max="999" step="1" inputmode="numeric" placeholder="Ej. 2" required></label>
+        <label>Tipo de habitación <span class="optional">(opcional)</span><input name="roomType" maxlength="75" placeholder="Ej. Preferred, Deluxe, Suite"></label>
+        <label>Adultos <span class="required">*</span><input type="number" name="adults" min="1" max="999" step="1" inputmode="numeric" placeholder="Ej. 2" required></label>
+        <label>Niños <span class="required">*</span><input type="number" name="children" min="0" max="999" step="1" inputmode="numeric" placeholder="0" required></label>
+        <fieldset class="age-box" id="ageFields" hidden>
+          <legend>Edades de los menores <span class="required">*</span></legend>
+          <p class="field-help">Indica la edad de cada menor. Para bebés puedes seleccionar meses.</p>
+          <div class="age-grid" id="ageGrid"></div>
+        </fieldset>
+        <label class="whole">Detalles de la reserva <span class="optional">(opcional)</span><textarea name="reservationDetails" rows="2" maxlength="300" placeholder="Ej. Habitaciones conectadas, cama king, dos camas dobles, tipo de habitación especial"></textarea></label>
+      </div>
+    </section>
+    <section class="section">
+      <div class="section-title"><h2>Solicitud y autorización</h2></div>
+      <div class="fields">
+        <label>Solicitado por <span class="required">*</span><input name="requester" maxlength="100" placeholder="Nombre y apellido" required></label>
+        <label>Vo. Bo. <span class="optional">(opcional)</span><input name="approver" maxlength="100" placeholder="Nombre de quien autoriza"></label>
+        <label class="whole">Observaciones o notas de la Cuenta Casa <span class="optional">(opcional)</span><textarea name="notes" rows="4" maxlength="700" placeholder="Ej. Referidos de la propiedad, personal externo, personal interno; motivo o condiciones de la Cuenta Casa."></textarea><span class="counter" id="counter">0 / 700</span></label>
+      </div>
+    </section>
+    <div class="form-footer">
+      <p class="privacy"><span class="required">*</span> Campos obligatorios.<br>Los datos no se guardan ni se envían a ningún servidor. El formulario se reinicia con la fecha del día al generar el PDF.</p>
+      <div class="actions">
+        <button class="secondary" id="resetForm" type="button">Limpiar</button>
+        <button class="primary" id="download" type="submit"><span aria-hidden="true">↓</span> Generar PDF</button>
+        
+      </div>
+    </div>
+    <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+    <div id="pdfActions" class="pdf-actions" hidden><button class="secondary" type="button" id="saveAgain">Guardar PDF nuevamente</button><button class="primary" type="button" id="sharePdf" hidden>Compartir PDF</button><button class="secondary" type="button" id="dismissPdf">Cerrar</button></div>
+  </form>
+</main>
+<footer>Grupo Martinón · Reserva Cuenta Casa</footer>
+<script src="pdf.js?v=3"></script><script src="app.js?v=3"></script>
+</body></html>
